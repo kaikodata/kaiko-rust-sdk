@@ -92,6 +92,8 @@ pub mod stream_aggregated_quote_service_v2_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamAggregatedQuoteRequestV2>,
@@ -136,6 +138,9 @@ pub mod stream_aggregated_price_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming Aggregated Price V1
+ Service is deprecated, use `StreamAggregatedQuoteServiceV1` instead.
+*/
     #[derive(Debug, Clone)]
     pub struct StreamAggregatedPriceServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -218,6 +223,8 @@ pub mod stream_aggregated_price_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamAggregatedPriceRequestV1>,
@@ -262,6 +269,8 @@ pub mod stream_aggregates_ohlcv_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming OHLCV V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamAggregatesOhlcvServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -344,6 +353,8 @@ pub mod stream_aggregates_ohlcv_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamAggregatesOhlcvRequestV1>,
@@ -388,6 +399,8 @@ pub mod stream_trades_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming trades V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamTradesServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -468,6 +481,8 @@ pub mod stream_trades_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamTradesRequestV1>,
@@ -505,6 +520,8 @@ pub mod stream_aggregates_vwap_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming VWAP V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamAggregatesVwapServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -587,6 +604,8 @@ pub mod stream_aggregates_vwap_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamAggregatesVwapRequestV1>,
@@ -631,6 +650,8 @@ pub mod stream_index_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming index V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamIndexServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -711,6 +732,8 @@ pub mod stream_index_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<super::StreamIndexServiceRequestV1>,
@@ -750,6 +773,8 @@ pub mod stream_index_multi_assets_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming index multi assets V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamIndexMultiAssetsServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -832,6 +857,8 @@ pub mod stream_index_multi_assets_service_v1_client {
             self.inner = self.inner.max_encoding_message_size(limit);
             self
         }
+        /** Subscribe
+*/
         pub async fn subscribe(
             &mut self,
             request: impl tonic::IntoRequest<
@@ -878,6 +905,8 @@ pub mod stream_market_update_service_v1_client {
     )]
     use tonic::codegen::*;
     use tonic::codegen::http::Uri;
+    /** Service for streaming market update V1
+*/
     #[derive(Debug, Clone)]
     pub struct StreamMarketUpdateServiceV1Client<T> {
         inner: tonic::client::Grpc<T>,
@@ -2937,6 +2966,521 @@ pub mod stream_evm_oracle_service_v1_client {
             req.extensions_mut()
                 .insert(
                     GrpcMethod::new("kaikosdk.StreamEvmOracleServiceV1", "Subscribe"),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
+    }
+}
+/// Generated client implementations.
+pub mod stream_index_aggregated_ob_service_v1_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    /** Service for the consolidated (index aggregated) order book V1.
+*/
+    #[derive(Debug, Clone)]
+    pub struct StreamIndexAggregatedObServiceV1Client<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl StreamIndexAggregatedObServiceV1Client<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> StreamIndexAggregatedObServiceV1Client<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> StreamIndexAggregatedObServiceV1Client<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            StreamIndexAggregatedObServiceV1Client::new(
+                InterceptedService::new(inner, interceptor),
+            )
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        /** Subscribe
+*/
+        pub async fn subscribe(
+            &mut self,
+            request: impl tonic::IntoRequest<super::StreamIndexAggregatedObRequestV1>,
+        ) -> std::result::Result<
+            tonic::Response<
+                tonic::codec::Streaming<super::StreamIndexAggregatedObResponseV1>,
+            >,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kaikosdk.StreamIndexAggregatedOBServiceV1/Subscribe",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kaikosdk.StreamIndexAggregatedOBServiceV1",
+                        "Subscribe",
+                    ),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
+    }
+}
+/// Generated client implementations.
+pub mod stream_index_aggregated_ob_replay_service_v1_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    /** Service for the consolidated (index aggregated) order book V1 replay.
+*/
+    #[derive(Debug, Clone)]
+    pub struct StreamIndexAggregatedObReplayServiceV1Client<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl StreamIndexAggregatedObReplayServiceV1Client<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> StreamIndexAggregatedObReplayServiceV1Client<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> StreamIndexAggregatedObReplayServiceV1Client<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            StreamIndexAggregatedObReplayServiceV1Client::new(
+                InterceptedService::new(inner, interceptor),
+            )
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        /** Subscribe
+*/
+        pub async fn subscribe(
+            &mut self,
+            request: impl tonic::IntoRequest<
+                super::StreamIndexAggregatedObReplayRequestV1,
+            >,
+        ) -> std::result::Result<
+            tonic::Response<
+                tonic::codec::Streaming<super::StreamIndexAggregatedObResponseV1>,
+            >,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kaikosdk.StreamIndexAggregatedOBReplayServiceV1/Subscribe",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kaikosdk.StreamIndexAggregatedOBReplayServiceV1",
+                        "Subscribe",
+                    ),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
+    }
+}
+/// Generated client implementations.
+pub mod stream_index_ob_rate_service_v1_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    /** Service for the order book based index rate V1.
+*/
+    #[derive(Debug, Clone)]
+    pub struct StreamIndexObRateServiceV1Client<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl StreamIndexObRateServiceV1Client<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> StreamIndexObRateServiceV1Client<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> StreamIndexObRateServiceV1Client<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            StreamIndexObRateServiceV1Client::new(
+                InterceptedService::new(inner, interceptor),
+            )
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        /** Subscribe
+*/
+        pub async fn subscribe(
+            &mut self,
+            request: impl tonic::IntoRequest<super::StreamIndexObRateRequestV1>,
+        ) -> std::result::Result<
+            tonic::Response<tonic::codec::Streaming<super::StreamIndexObRateResponseV1>>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kaikosdk.StreamIndexOBRateServiceV1/Subscribe",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new("kaikosdk.StreamIndexOBRateServiceV1", "Subscribe"),
+                );
+            self.inner.server_streaming(req, path, codec).await
+        }
+    }
+}
+/// Generated client implementations.
+pub mod stream_index_ob_rate_replay_service_v1_client {
+    #![allow(
+        unused_variables,
+        dead_code,
+        missing_docs,
+        clippy::wildcard_imports,
+        clippy::let_unit_value,
+    )]
+    use tonic::codegen::*;
+    use tonic::codegen::http::Uri;
+    /** Service for the order book based index rate V1 replay.
+*/
+    #[derive(Debug, Clone)]
+    pub struct StreamIndexObRateReplayServiceV1Client<T> {
+        inner: tonic::client::Grpc<T>,
+    }
+    impl StreamIndexObRateReplayServiceV1Client<tonic::transport::Channel> {
+        /// Attempt to create a new client by connecting to a given endpoint.
+        pub async fn connect<D>(dst: D) -> Result<Self, tonic::transport::Error>
+        where
+            D: TryInto<tonic::transport::Endpoint>,
+            D::Error: Into<StdError>,
+        {
+            let conn = tonic::transport::Endpoint::new(dst)?.connect().await?;
+            Ok(Self::new(conn))
+        }
+    }
+    impl<T> StreamIndexObRateReplayServiceV1Client<T>
+    where
+        T: tonic::client::GrpcService<tonic::body::Body>,
+        T::Error: Into<StdError>,
+        T::ResponseBody: Body<Data = Bytes> + std::marker::Send + 'static,
+        <T::ResponseBody as Body>::Error: Into<StdError> + std::marker::Send,
+    {
+        pub fn new(inner: T) -> Self {
+            let inner = tonic::client::Grpc::new(inner);
+            Self { inner }
+        }
+        pub fn with_origin(inner: T, origin: Uri) -> Self {
+            let inner = tonic::client::Grpc::with_origin(inner, origin);
+            Self { inner }
+        }
+        pub fn with_interceptor<F>(
+            inner: T,
+            interceptor: F,
+        ) -> StreamIndexObRateReplayServiceV1Client<InterceptedService<T, F>>
+        where
+            F: tonic::service::Interceptor,
+            T::ResponseBody: Default,
+            T: tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+                Response = http::Response<
+                    <T as tonic::client::GrpcService<tonic::body::Body>>::ResponseBody,
+                >,
+            >,
+            <T as tonic::codegen::Service<
+                http::Request<tonic::body::Body>,
+            >>::Error: Into<StdError> + std::marker::Send + std::marker::Sync,
+        {
+            StreamIndexObRateReplayServiceV1Client::new(
+                InterceptedService::new(inner, interceptor),
+            )
+        }
+        /// Compress requests with the given encoding.
+        ///
+        /// This requires the server to support it otherwise it might respond with an
+        /// error.
+        #[must_use]
+        pub fn send_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.send_compressed(encoding);
+            self
+        }
+        /// Enable decompressing responses.
+        #[must_use]
+        pub fn accept_compressed(mut self, encoding: CompressionEncoding) -> Self {
+            self.inner = self.inner.accept_compressed(encoding);
+            self
+        }
+        /// Limits the maximum size of a decoded message.
+        ///
+        /// Default: `4MB`
+        #[must_use]
+        pub fn max_decoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_decoding_message_size(limit);
+            self
+        }
+        /// Limits the maximum size of an encoded message.
+        ///
+        /// Default: `usize::MAX`
+        #[must_use]
+        pub fn max_encoding_message_size(mut self, limit: usize) -> Self {
+            self.inner = self.inner.max_encoding_message_size(limit);
+            self
+        }
+        /** Subscribe
+*/
+        pub async fn subscribe(
+            &mut self,
+            request: impl tonic::IntoRequest<super::StreamIndexObRateReplayRequestV1>,
+        ) -> std::result::Result<
+            tonic::Response<tonic::codec::Streaming<super::StreamIndexObRateResponseV1>>,
+            tonic::Status,
+        > {
+            self.inner
+                .ready()
+                .await
+                .map_err(|e| {
+                    tonic::Status::unknown(
+                        format!("Service was not ready: {}", e.into()),
+                    )
+                })?;
+            let codec = tonic_prost::ProstCodec::default();
+            let path = http::uri::PathAndQuery::from_static(
+                "/kaikosdk.StreamIndexOBRateReplayServiceV1/Subscribe",
+            );
+            let mut req = request.into_request();
+            req.extensions_mut()
+                .insert(
+                    GrpcMethod::new(
+                        "kaikosdk.StreamIndexOBRateReplayServiceV1",
+                        "Subscribe",
+                    ),
                 );
             self.inner.server_streaming(req, path, codec).await
         }

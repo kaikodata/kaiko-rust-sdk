@@ -1998,6 +1998,133 @@ impl<'de> serde::Deserialize<'de> for DataInterval {
         deserializer.deserialize_struct("kaikosdk.DataInterval", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for ExchangeBookSource {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.exchange.is_empty() {
+            len += 1;
+        }
+        if !self.snapshot_sequence_id.is_empty() {
+            len += 1;
+        }
+        if !self.last_sequence_id.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.ExchangeBookSource", len)?;
+        if !self.exchange.is_empty() {
+            struct_ser.serialize_field("exchange", &self.exchange)?;
+        }
+        if !self.snapshot_sequence_id.is_empty() {
+            struct_ser.serialize_field("snapshotSequenceId", &self.snapshot_sequence_id)?;
+        }
+        if !self.last_sequence_id.is_empty() {
+            struct_ser.serialize_field("lastSequenceId", &self.last_sequence_id)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for ExchangeBookSource {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "exchange",
+            "snapshot_sequence_id",
+            "snapshotSequenceId",
+            "last_sequence_id",
+            "lastSequenceId",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            Exchange,
+            SnapshotSequenceId,
+            LastSequenceId,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "exchange" => Ok(GeneratedField::Exchange),
+                            "snapshotSequenceId" | "snapshot_sequence_id" => Ok(GeneratedField::SnapshotSequenceId),
+                            "lastSequenceId" | "last_sequence_id" => Ok(GeneratedField::LastSequenceId),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = ExchangeBookSource;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.ExchangeBookSource")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<ExchangeBookSource, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut exchange__ = None;
+                let mut snapshot_sequence_id__ = None;
+                let mut last_sequence_id__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::Exchange => {
+                            if exchange__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("exchange"));
+                            }
+                            exchange__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::SnapshotSequenceId => {
+                            if snapshot_sequence_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("snapshotSequenceId"));
+                            }
+                            snapshot_sequence_id__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::LastSequenceId => {
+                            if last_sequence_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("lastSequenceId"));
+                            }
+                            last_sequence_id__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(ExchangeBookSource {
+                    exchange: exchange__.unwrap_or_default(),
+                    snapshot_sequence_id: snapshot_sequence_id__.unwrap_or_default(),
+                    last_sequence_id: last_sequence_id__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.ExchangeBookSource", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for FallbackInfo {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -2142,6 +2269,158 @@ impl<'de> serde::Deserialize<'de> for FallbackInfo {
             }
         }
         deserializer.deserialize_struct("kaikosdk.FallbackInfo", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for IndexObRateGridPoint {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if self.v != 0. {
+            len += 1;
+        }
+        if self.mid_pv != 0. {
+            len += 1;
+        }
+        if self.weight != 0. {
+            len += 1;
+        }
+        if self.weighted_price != 0. {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.IndexOBRateGridPoint", len)?;
+        if self.v != 0. {
+            struct_ser.serialize_field("v", &self.v)?;
+        }
+        if self.mid_pv != 0. {
+            struct_ser.serialize_field("midPv", &self.mid_pv)?;
+        }
+        if self.weight != 0. {
+            struct_ser.serialize_field("weight", &self.weight)?;
+        }
+        if self.weighted_price != 0. {
+            struct_ser.serialize_field("weightedPrice", &self.weighted_price)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for IndexObRateGridPoint {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "v",
+            "mid_pv",
+            "midPv",
+            "weight",
+            "weighted_price",
+            "weightedPrice",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            V,
+            MidPv,
+            Weight,
+            WeightedPrice,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "v" => Ok(GeneratedField::V),
+                            "midPv" | "mid_pv" => Ok(GeneratedField::MidPv),
+                            "weight" => Ok(GeneratedField::Weight),
+                            "weightedPrice" | "weighted_price" => Ok(GeneratedField::WeightedPrice),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = IndexObRateGridPoint;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.IndexOBRateGridPoint")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<IndexObRateGridPoint, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut v__ = None;
+                let mut mid_pv__ = None;
+                let mut weight__ = None;
+                let mut weighted_price__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::V => {
+                            if v__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("v"));
+                            }
+                            v__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::MidPv => {
+                            if mid_pv__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("midPv"));
+                            }
+                            mid_pv__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Weight => {
+                            if weight__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("weight"));
+                            }
+                            weight__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::WeightedPrice => {
+                            if weighted_price__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("weightedPrice"));
+                            }
+                            weighted_price__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                    }
+                }
+                Ok(IndexObRateGridPoint {
+                    v: v__.unwrap_or_default(),
+                    mid_pv: mid_pv__.unwrap_or_default(),
+                    weight: weight__.unwrap_or_default(),
+                    weighted_price: weighted_price__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.IndexOBRateGridPoint", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for InstrumentCriteria {
@@ -10516,6 +10795,570 @@ impl<'de> serde::Deserialize<'de> for StreamForexIndexServiceResponsePublic {
         deserializer.deserialize_struct("kaikosdk.StreamForexIndexServiceResponsePublic", FIELDS, GeneratedVisitor)
     }
 }
+impl serde::Serialize for StreamIndexAggregatedObReplayRequestV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.feed_names.is_empty() {
+            len += 1;
+        }
+        if self.interval.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexAggregatedOBReplayRequestV1", len)?;
+        if !self.feed_names.is_empty() {
+            struct_ser.serialize_field("feedNames", &self.feed_names)?;
+        }
+        if let Some(v) = self.interval.as_ref() {
+            struct_ser.serialize_field("interval", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexAggregatedObReplayRequestV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "feed_names",
+            "feedNames",
+            "interval",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            FeedNames,
+            Interval,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "feedNames" | "feed_names" => Ok(GeneratedField::FeedNames),
+                            "interval" => Ok(GeneratedField::Interval),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexAggregatedObReplayRequestV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexAggregatedOBReplayRequestV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexAggregatedObReplayRequestV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut feed_names__ = None;
+                let mut interval__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::FeedNames => {
+                            if feed_names__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("feedNames"));
+                            }
+                            feed_names__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Interval => {
+                            if interval__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("interval"));
+                            }
+                            interval__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(StreamIndexAggregatedObReplayRequestV1 {
+                    feed_names: feed_names__.unwrap_or_default(),
+                    interval: interval__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexAggregatedOBReplayRequestV1", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for StreamIndexAggregatedObRequestV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.feed_names.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexAggregatedOBRequestV1", len)?;
+        if !self.feed_names.is_empty() {
+            struct_ser.serialize_field("feedNames", &self.feed_names)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexAggregatedObRequestV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "feed_names",
+            "feedNames",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            FeedNames,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "feedNames" | "feed_names" => Ok(GeneratedField::FeedNames),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexAggregatedObRequestV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexAggregatedOBRequestV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexAggregatedObRequestV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut feed_names__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::FeedNames => {
+                            if feed_names__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("feedNames"));
+                            }
+                            feed_names__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(StreamIndexAggregatedObRequestV1 {
+                    feed_names: feed_names__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexAggregatedOBRequestV1", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for StreamIndexAggregatedObResponseV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.feed_name.is_empty() {
+            len += 1;
+        }
+        if !self.instrument_class.is_empty() {
+            len += 1;
+        }
+        if !self.code.is_empty() {
+            len += 1;
+        }
+        if !self.contributing_exchanges.is_empty() {
+            len += 1;
+        }
+        if !self.asks.is_empty() {
+            len += 1;
+        }
+        if !self.bids.is_empty() {
+            len += 1;
+        }
+        if self.order_size_cap.is_some() {
+            len += 1;
+        }
+        if self.capped {
+            len += 1;
+        }
+        if self.uncrossed {
+            len += 1;
+        }
+        if self.ts_event.is_some() {
+            len += 1;
+        }
+        if !self.sequence_id.is_empty() {
+            len += 1;
+        }
+        if self.max_depth_pct.is_some() {
+            len += 1;
+        }
+        if self.update_type != 0 {
+            len += 1;
+        }
+        if !self.sources.is_empty() {
+            len += 1;
+        }
+        if self.spacing.is_some() {
+            len += 1;
+        }
+        if !self.exchange_list.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexAggregatedOBResponseV1", len)?;
+        if !self.feed_name.is_empty() {
+            struct_ser.serialize_field("feedName", &self.feed_name)?;
+        }
+        if !self.instrument_class.is_empty() {
+            struct_ser.serialize_field("instrumentClass", &self.instrument_class)?;
+        }
+        if !self.code.is_empty() {
+            struct_ser.serialize_field("code", &self.code)?;
+        }
+        if !self.contributing_exchanges.is_empty() {
+            struct_ser.serialize_field("contributingExchanges", &self.contributing_exchanges)?;
+        }
+        if !self.asks.is_empty() {
+            struct_ser.serialize_field("asks", &self.asks)?;
+        }
+        if !self.bids.is_empty() {
+            struct_ser.serialize_field("bids", &self.bids)?;
+        }
+        if let Some(v) = self.order_size_cap.as_ref() {
+            struct_ser.serialize_field("orderSizeCap", v)?;
+        }
+        if self.capped {
+            struct_ser.serialize_field("capped", &self.capped)?;
+        }
+        if self.uncrossed {
+            struct_ser.serialize_field("uncrossed", &self.uncrossed)?;
+        }
+        if let Some(v) = self.ts_event.as_ref() {
+            struct_ser.serialize_field("tsEvent", v)?;
+        }
+        if !self.sequence_id.is_empty() {
+            struct_ser.serialize_field("sequenceId", &self.sequence_id)?;
+        }
+        if let Some(v) = self.max_depth_pct.as_ref() {
+            struct_ser.serialize_field("maxDepthPct", v)?;
+        }
+        if self.update_type != 0 {
+            let v = StreamOrderBookL2UpdateType::try_from(self.update_type)
+                .map_err(|_| serde::ser::Error::custom(format!("Invalid variant {}", self.update_type)))?;
+            struct_ser.serialize_field("updateType", &v)?;
+        }
+        if !self.sources.is_empty() {
+            struct_ser.serialize_field("sources", &self.sources)?;
+        }
+        if let Some(v) = self.spacing.as_ref() {
+            struct_ser.serialize_field("spacing", v)?;
+        }
+        if !self.exchange_list.is_empty() {
+            struct_ser.serialize_field("exchangeList", &self.exchange_list)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexAggregatedObResponseV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "feed_name",
+            "feedName",
+            "instrument_class",
+            "instrumentClass",
+            "code",
+            "contributing_exchanges",
+            "contributingExchanges",
+            "asks",
+            "bids",
+            "order_size_cap",
+            "orderSizeCap",
+            "capped",
+            "uncrossed",
+            "ts_event",
+            "tsEvent",
+            "sequence_id",
+            "sequenceId",
+            "max_depth_pct",
+            "maxDepthPct",
+            "update_type",
+            "updateType",
+            "sources",
+            "spacing",
+            "exchange_list",
+            "exchangeList",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            FeedName,
+            InstrumentClass,
+            Code,
+            ContributingExchanges,
+            Asks,
+            Bids,
+            OrderSizeCap,
+            Capped,
+            Uncrossed,
+            TsEvent,
+            SequenceId,
+            MaxDepthPct,
+            UpdateType,
+            Sources,
+            Spacing,
+            ExchangeList,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "feedName" | "feed_name" => Ok(GeneratedField::FeedName),
+                            "instrumentClass" | "instrument_class" => Ok(GeneratedField::InstrumentClass),
+                            "code" => Ok(GeneratedField::Code),
+                            "contributingExchanges" | "contributing_exchanges" => Ok(GeneratedField::ContributingExchanges),
+                            "asks" => Ok(GeneratedField::Asks),
+                            "bids" => Ok(GeneratedField::Bids),
+                            "orderSizeCap" | "order_size_cap" => Ok(GeneratedField::OrderSizeCap),
+                            "capped" => Ok(GeneratedField::Capped),
+                            "uncrossed" => Ok(GeneratedField::Uncrossed),
+                            "tsEvent" | "ts_event" => Ok(GeneratedField::TsEvent),
+                            "sequenceId" | "sequence_id" => Ok(GeneratedField::SequenceId),
+                            "maxDepthPct" | "max_depth_pct" => Ok(GeneratedField::MaxDepthPct),
+                            "updateType" | "update_type" => Ok(GeneratedField::UpdateType),
+                            "sources" => Ok(GeneratedField::Sources),
+                            "spacing" => Ok(GeneratedField::Spacing),
+                            "exchangeList" | "exchange_list" => Ok(GeneratedField::ExchangeList),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexAggregatedObResponseV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexAggregatedOBResponseV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexAggregatedObResponseV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut feed_name__ = None;
+                let mut instrument_class__ = None;
+                let mut code__ = None;
+                let mut contributing_exchanges__ = None;
+                let mut asks__ = None;
+                let mut bids__ = None;
+                let mut order_size_cap__ = None;
+                let mut capped__ = None;
+                let mut uncrossed__ = None;
+                let mut ts_event__ = None;
+                let mut sequence_id__ = None;
+                let mut max_depth_pct__ = None;
+                let mut update_type__ = None;
+                let mut sources__ = None;
+                let mut spacing__ = None;
+                let mut exchange_list__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::FeedName => {
+                            if feed_name__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("feedName"));
+                            }
+                            feed_name__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::InstrumentClass => {
+                            if instrument_class__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("instrumentClass"));
+                            }
+                            instrument_class__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Code => {
+                            if code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("code"));
+                            }
+                            code__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::ContributingExchanges => {
+                            if contributing_exchanges__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("contributingExchanges"));
+                            }
+                            contributing_exchanges__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Asks => {
+                            if asks__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("asks"));
+                            }
+                            asks__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Bids => {
+                            if bids__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("bids"));
+                            }
+                            bids__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::OrderSizeCap => {
+                            if order_size_cap__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("orderSizeCap"));
+                            }
+                            order_size_cap__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::Capped => {
+                            if capped__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("capped"));
+                            }
+                            capped__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Uncrossed => {
+                            if uncrossed__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("uncrossed"));
+                            }
+                            uncrossed__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::TsEvent => {
+                            if ts_event__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("tsEvent"));
+                            }
+                            ts_event__ = map_.next_value()?;
+                        }
+                        GeneratedField::SequenceId => {
+                            if sequence_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sequenceId"));
+                            }
+                            sequence_id__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::MaxDepthPct => {
+                            if max_depth_pct__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("maxDepthPct"));
+                            }
+                            max_depth_pct__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::UpdateType => {
+                            if update_type__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("updateType"));
+                            }
+                            update_type__ = Some(map_.next_value::<StreamOrderBookL2UpdateType>()? as i32);
+                        }
+                        GeneratedField::Sources => {
+                            if sources__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sources"));
+                            }
+                            sources__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Spacing => {
+                            if spacing__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("spacing"));
+                            }
+                            spacing__ = 
+                                map_.next_value::<::std::option::Option<::pbjson::private::NumberDeserialize<_>>>()?.map(|x| x.0)
+                            ;
+                        }
+                        GeneratedField::ExchangeList => {
+                            if exchange_list__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("exchangeList"));
+                            }
+                            exchange_list__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(StreamIndexAggregatedObResponseV1 {
+                    feed_name: feed_name__.unwrap_or_default(),
+                    instrument_class: instrument_class__.unwrap_or_default(),
+                    code: code__.unwrap_or_default(),
+                    contributing_exchanges: contributing_exchanges__.unwrap_or_default(),
+                    asks: asks__.unwrap_or_default(),
+                    bids: bids__.unwrap_or_default(),
+                    order_size_cap: order_size_cap__,
+                    capped: capped__.unwrap_or_default(),
+                    uncrossed: uncrossed__.unwrap_or_default(),
+                    ts_event: ts_event__,
+                    sequence_id: sequence_id__.unwrap_or_default(),
+                    max_depth_pct: max_depth_pct__,
+                    update_type: update_type__.unwrap_or_default(),
+                    sources: sources__.unwrap_or_default(),
+                    spacing: spacing__,
+                    exchange_list: exchange_list__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexAggregatedOBResponseV1", FIELDS, GeneratedVisitor)
+    }
+}
 impl serde::Serialize for StreamIndexCommodity {
     #[allow(deprecated)]
     fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
@@ -11811,6 +12654,592 @@ impl<'de> serde::Deserialize<'de> for StreamIndexMultiAssetsServiceResponseV1 {
             }
         }
         deserializer.deserialize_struct("kaikosdk.StreamIndexMultiAssetsServiceResponseV1", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for StreamIndexObRateReplayRequestV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.index_codes.is_empty() {
+            len += 1;
+        }
+        if self.interval.is_some() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexOBRateReplayRequestV1", len)?;
+        if !self.index_codes.is_empty() {
+            struct_ser.serialize_field("indexCodes", &self.index_codes)?;
+        }
+        if let Some(v) = self.interval.as_ref() {
+            struct_ser.serialize_field("interval", v)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexObRateReplayRequestV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "index_codes",
+            "indexCodes",
+            "interval",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            IndexCodes,
+            Interval,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "indexCodes" | "index_codes" => Ok(GeneratedField::IndexCodes),
+                            "interval" => Ok(GeneratedField::Interval),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexObRateReplayRequestV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexOBRateReplayRequestV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexObRateReplayRequestV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut index_codes__ = None;
+                let mut interval__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::IndexCodes => {
+                            if index_codes__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("indexCodes"));
+                            }
+                            index_codes__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Interval => {
+                            if interval__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("interval"));
+                            }
+                            interval__ = map_.next_value()?;
+                        }
+                    }
+                }
+                Ok(StreamIndexObRateReplayRequestV1 {
+                    index_codes: index_codes__.unwrap_or_default(),
+                    interval: interval__,
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexOBRateReplayRequestV1", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for StreamIndexObRateRequestV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.index_codes.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexOBRateRequestV1", len)?;
+        if !self.index_codes.is_empty() {
+            struct_ser.serialize_field("indexCodes", &self.index_codes)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexObRateRequestV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "index_codes",
+            "indexCodes",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            IndexCodes,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "indexCodes" | "index_codes" => Ok(GeneratedField::IndexCodes),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexObRateRequestV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexOBRateRequestV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexObRateRequestV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut index_codes__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::IndexCodes => {
+                            if index_codes__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("indexCodes"));
+                            }
+                            index_codes__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(StreamIndexObRateRequestV1 {
+                    index_codes: index_codes__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexOBRateRequestV1", FIELDS, GeneratedVisitor)
+    }
+}
+impl serde::Serialize for StreamIndexObRateResponseV1 {
+    #[allow(deprecated)]
+    fn serialize<S>(&self, serializer: S) -> std::result::Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        use serde::ser::SerializeStruct;
+        let mut len = 0;
+        if !self.index_name.is_empty() {
+            len += 1;
+        }
+        if !self.code.is_empty() {
+            len += 1;
+        }
+        if !self.instrument_class.is_empty() {
+            len += 1;
+        }
+        if !self.source_feed.is_empty() {
+            len += 1;
+        }
+        if !self.contributing_exchanges.is_empty() {
+            len += 1;
+        }
+        if self.price != 0. {
+            len += 1;
+        }
+        if self.utilized_depth != 0. {
+            len += 1;
+        }
+        if self.lambda != 0. {
+            len += 1;
+        }
+        if self.nf != 0. {
+            len += 1;
+        }
+        if !self.data.is_empty() {
+            len += 1;
+        }
+        if self.ts_event.is_some() {
+            len += 1;
+        }
+        if !self.sequence_id.is_empty() {
+            len += 1;
+        }
+        if self.spacing != 0. {
+            len += 1;
+        }
+        if self.deviation_from_mid != 0. {
+            len += 1;
+        }
+        if self.ob_timestamp.is_some() {
+            len += 1;
+        }
+        if self.timestamp.is_some() {
+            len += 1;
+        }
+        if !self.exchange_list.is_empty() {
+            len += 1;
+        }
+        let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamIndexOBRateResponseV1", len)?;
+        if !self.index_name.is_empty() {
+            struct_ser.serialize_field("indexName", &self.index_name)?;
+        }
+        if !self.code.is_empty() {
+            struct_ser.serialize_field("code", &self.code)?;
+        }
+        if !self.instrument_class.is_empty() {
+            struct_ser.serialize_field("instrumentClass", &self.instrument_class)?;
+        }
+        if !self.source_feed.is_empty() {
+            struct_ser.serialize_field("sourceFeed", &self.source_feed)?;
+        }
+        if !self.contributing_exchanges.is_empty() {
+            struct_ser.serialize_field("contributingExchanges", &self.contributing_exchanges)?;
+        }
+        if self.price != 0. {
+            struct_ser.serialize_field("price", &self.price)?;
+        }
+        if self.utilized_depth != 0. {
+            struct_ser.serialize_field("utilizedDepth", &self.utilized_depth)?;
+        }
+        if self.lambda != 0. {
+            struct_ser.serialize_field("lambda", &self.lambda)?;
+        }
+        if self.nf != 0. {
+            struct_ser.serialize_field("nf", &self.nf)?;
+        }
+        if !self.data.is_empty() {
+            struct_ser.serialize_field("data", &self.data)?;
+        }
+        if let Some(v) = self.ts_event.as_ref() {
+            struct_ser.serialize_field("tsEvent", v)?;
+        }
+        if !self.sequence_id.is_empty() {
+            struct_ser.serialize_field("sequenceId", &self.sequence_id)?;
+        }
+        if self.spacing != 0. {
+            struct_ser.serialize_field("spacing", &self.spacing)?;
+        }
+        if self.deviation_from_mid != 0. {
+            struct_ser.serialize_field("deviationFromMid", &self.deviation_from_mid)?;
+        }
+        if let Some(v) = self.ob_timestamp.as_ref() {
+            struct_ser.serialize_field("obTimestamp", v)?;
+        }
+        if let Some(v) = self.timestamp.as_ref() {
+            struct_ser.serialize_field("timestamp", v)?;
+        }
+        if !self.exchange_list.is_empty() {
+            struct_ser.serialize_field("exchangeList", &self.exchange_list)?;
+        }
+        struct_ser.end()
+    }
+}
+impl<'de> serde::Deserialize<'de> for StreamIndexObRateResponseV1 {
+    #[allow(deprecated)]
+    fn deserialize<D>(deserializer: D) -> std::result::Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        const FIELDS: &[&str] = &[
+            "index_name",
+            "indexName",
+            "code",
+            "instrument_class",
+            "instrumentClass",
+            "source_feed",
+            "sourceFeed",
+            "contributing_exchanges",
+            "contributingExchanges",
+            "price",
+            "utilized_depth",
+            "utilizedDepth",
+            "lambda",
+            "nf",
+            "data",
+            "ts_event",
+            "tsEvent",
+            "sequence_id",
+            "sequenceId",
+            "spacing",
+            "deviation_from_mid",
+            "deviationFromMid",
+            "ob_timestamp",
+            "obTimestamp",
+            "timestamp",
+            "exchange_list",
+            "exchangeList",
+        ];
+
+        #[allow(clippy::enum_variant_names)]
+        enum GeneratedField {
+            IndexName,
+            Code,
+            InstrumentClass,
+            SourceFeed,
+            ContributingExchanges,
+            Price,
+            UtilizedDepth,
+            Lambda,
+            Nf,
+            Data,
+            TsEvent,
+            SequenceId,
+            Spacing,
+            DeviationFromMid,
+            ObTimestamp,
+            Timestamp,
+            ExchangeList,
+        }
+        impl<'de> serde::Deserialize<'de> for GeneratedField {
+            fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                struct GeneratedVisitor;
+
+                impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+                    type Value = GeneratedField;
+
+                    fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                        write!(formatter, "expected one of: {:?}", &FIELDS)
+                    }
+
+                    #[allow(unused_variables)]
+                    fn visit_str<E>(self, value: &str) -> std::result::Result<GeneratedField, E>
+                    where
+                        E: serde::de::Error,
+                    {
+                        match value {
+                            "indexName" | "index_name" => Ok(GeneratedField::IndexName),
+                            "code" => Ok(GeneratedField::Code),
+                            "instrumentClass" | "instrument_class" => Ok(GeneratedField::InstrumentClass),
+                            "sourceFeed" | "source_feed" => Ok(GeneratedField::SourceFeed),
+                            "contributingExchanges" | "contributing_exchanges" => Ok(GeneratedField::ContributingExchanges),
+                            "price" => Ok(GeneratedField::Price),
+                            "utilizedDepth" | "utilized_depth" => Ok(GeneratedField::UtilizedDepth),
+                            "lambda" => Ok(GeneratedField::Lambda),
+                            "nf" => Ok(GeneratedField::Nf),
+                            "data" => Ok(GeneratedField::Data),
+                            "tsEvent" | "ts_event" => Ok(GeneratedField::TsEvent),
+                            "sequenceId" | "sequence_id" => Ok(GeneratedField::SequenceId),
+                            "spacing" => Ok(GeneratedField::Spacing),
+                            "deviationFromMid" | "deviation_from_mid" => Ok(GeneratedField::DeviationFromMid),
+                            "obTimestamp" | "ob_timestamp" => Ok(GeneratedField::ObTimestamp),
+                            "timestamp" => Ok(GeneratedField::Timestamp),
+                            "exchangeList" | "exchange_list" => Ok(GeneratedField::ExchangeList),
+                            _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
+                        }
+                    }
+                }
+                deserializer.deserialize_identifier(GeneratedVisitor)
+            }
+        }
+        struct GeneratedVisitor;
+        impl<'de> serde::de::Visitor<'de> for GeneratedVisitor {
+            type Value = StreamIndexObRateResponseV1;
+
+            fn expecting(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                formatter.write_str("struct kaikosdk.StreamIndexOBRateResponseV1")
+            }
+
+            fn visit_map<V>(self, mut map_: V) -> std::result::Result<StreamIndexObRateResponseV1, V::Error>
+                where
+                    V: serde::de::MapAccess<'de>,
+            {
+                let mut index_name__ = None;
+                let mut code__ = None;
+                let mut instrument_class__ = None;
+                let mut source_feed__ = None;
+                let mut contributing_exchanges__ = None;
+                let mut price__ = None;
+                let mut utilized_depth__ = None;
+                let mut lambda__ = None;
+                let mut nf__ = None;
+                let mut data__ = None;
+                let mut ts_event__ = None;
+                let mut sequence_id__ = None;
+                let mut spacing__ = None;
+                let mut deviation_from_mid__ = None;
+                let mut ob_timestamp__ = None;
+                let mut timestamp__ = None;
+                let mut exchange_list__ = None;
+                while let Some(k) = map_.next_key()? {
+                    match k {
+                        GeneratedField::IndexName => {
+                            if index_name__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("indexName"));
+                            }
+                            index_name__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Code => {
+                            if code__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("code"));
+                            }
+                            code__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::InstrumentClass => {
+                            if instrument_class__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("instrumentClass"));
+                            }
+                            instrument_class__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::SourceFeed => {
+                            if source_feed__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sourceFeed"));
+                            }
+                            source_feed__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::ContributingExchanges => {
+                            if contributing_exchanges__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("contributingExchanges"));
+                            }
+                            contributing_exchanges__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Price => {
+                            if price__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("price"));
+                            }
+                            price__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::UtilizedDepth => {
+                            if utilized_depth__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("utilizedDepth"));
+                            }
+                            utilized_depth__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Lambda => {
+                            if lambda__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("lambda"));
+                            }
+                            lambda__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Nf => {
+                            if nf__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("nf"));
+                            }
+                            nf__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::Data => {
+                            if data__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("data"));
+                            }
+                            data__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::TsEvent => {
+                            if ts_event__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("tsEvent"));
+                            }
+                            ts_event__ = map_.next_value()?;
+                        }
+                        GeneratedField::SequenceId => {
+                            if sequence_id__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("sequenceId"));
+                            }
+                            sequence_id__ = Some(map_.next_value()?);
+                        }
+                        GeneratedField::Spacing => {
+                            if spacing__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("spacing"));
+                            }
+                            spacing__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::DeviationFromMid => {
+                            if deviation_from_mid__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("deviationFromMid"));
+                            }
+                            deviation_from_mid__ = 
+                                Some(map_.next_value::<::pbjson::private::NumberDeserialize<_>>()?.0)
+                            ;
+                        }
+                        GeneratedField::ObTimestamp => {
+                            if ob_timestamp__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("obTimestamp"));
+                            }
+                            ob_timestamp__ = map_.next_value()?;
+                        }
+                        GeneratedField::Timestamp => {
+                            if timestamp__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("timestamp"));
+                            }
+                            timestamp__ = map_.next_value()?;
+                        }
+                        GeneratedField::ExchangeList => {
+                            if exchange_list__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("exchangeList"));
+                            }
+                            exchange_list__ = Some(map_.next_value()?);
+                        }
+                    }
+                }
+                Ok(StreamIndexObRateResponseV1 {
+                    index_name: index_name__.unwrap_or_default(),
+                    code: code__.unwrap_or_default(),
+                    instrument_class: instrument_class__.unwrap_or_default(),
+                    source_feed: source_feed__.unwrap_or_default(),
+                    contributing_exchanges: contributing_exchanges__.unwrap_or_default(),
+                    price: price__.unwrap_or_default(),
+                    utilized_depth: utilized_depth__.unwrap_or_default(),
+                    lambda: lambda__.unwrap_or_default(),
+                    nf: nf__.unwrap_or_default(),
+                    data: data__.unwrap_or_default(),
+                    ts_event: ts_event__,
+                    sequence_id: sequence_id__.unwrap_or_default(),
+                    spacing: spacing__.unwrap_or_default(),
+                    deviation_from_mid: deviation_from_mid__.unwrap_or_default(),
+                    ob_timestamp: ob_timestamp__,
+                    timestamp: timestamp__,
+                    exchange_list: exchange_list__.unwrap_or_default(),
+                })
+            }
+        }
+        deserializer.deserialize_struct("kaikosdk.StreamIndexOBRateResponseV1", FIELDS, GeneratedVisitor)
     }
 }
 impl serde::Serialize for StreamIndexServiceLastMicroPrice {
