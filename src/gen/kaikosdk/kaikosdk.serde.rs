@@ -8974,6 +8974,9 @@ impl serde::Serialize for StreamDerivativesInstrumentMetricsResponseV1 {
         if self.ts_event.is_some() {
             len += 1;
         }
+        if self.ts_exchange.is_some() {
+            len += 1;
+        }
         let mut struct_ser = serializer.serialize_struct("kaikosdk.StreamDerivativesInstrumentMetricsResponseV1", len)?;
         if !self.value.is_empty() {
             struct_ser.serialize_field("value", &self.value)?;
@@ -8998,6 +9001,9 @@ impl serde::Serialize for StreamDerivativesInstrumentMetricsResponseV1 {
         if let Some(v) = self.ts_event.as_ref() {
             struct_ser.serialize_field("tsEvent", v)?;
         }
+        if let Some(v) = self.ts_exchange.as_ref() {
+            struct_ser.serialize_field("tsExchange", v)?;
+        }
         struct_ser.end()
     }
 }
@@ -9019,6 +9025,8 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
             "tsCollection",
             "ts_event",
             "tsEvent",
+            "ts_exchange",
+            "tsExchange",
         ];
 
         #[allow(clippy::enum_variant_names)]
@@ -9030,6 +9038,7 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
             CommodityKind,
             TsCollection,
             TsEvent,
+            TsExchange,
         }
         impl<'de> serde::Deserialize<'de> for GeneratedField {
             fn deserialize<D>(deserializer: D) -> std::result::Result<GeneratedField, D::Error>
@@ -9058,6 +9067,7 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
                             "commodityKind" | "commodity_kind" => Ok(GeneratedField::CommodityKind),
                             "tsCollection" | "ts_collection" => Ok(GeneratedField::TsCollection),
                             "tsEvent" | "ts_event" => Ok(GeneratedField::TsEvent),
+                            "tsExchange" | "ts_exchange" => Ok(GeneratedField::TsExchange),
                             _ => Err(serde::de::Error::unknown_field(value, FIELDS)),
                         }
                     }
@@ -9084,6 +9094,7 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
                 let mut commodity_kind__ = None;
                 let mut ts_collection__ = None;
                 let mut ts_event__ = None;
+                let mut ts_exchange__ = None;
                 while let Some(k) = map_.next_key()? {
                     match k {
                         GeneratedField::Value => {
@@ -9128,6 +9139,12 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
                             }
                             ts_event__ = map_.next_value()?;
                         }
+                        GeneratedField::TsExchange => {
+                            if ts_exchange__.is_some() {
+                                return Err(serde::de::Error::duplicate_field("tsExchange"));
+                            }
+                            ts_exchange__ = map_.next_value()?;
+                        }
                     }
                 }
                 Ok(StreamDerivativesInstrumentMetricsResponseV1 {
@@ -9138,6 +9155,7 @@ impl<'de> serde::Deserialize<'de> for StreamDerivativesInstrumentMetricsResponse
                     commodity_kind: commodity_kind__.unwrap_or_default(),
                     ts_collection: ts_collection__,
                     ts_event: ts_event__,
+                    ts_exchange: ts_exchange__,
                 })
             }
         }
