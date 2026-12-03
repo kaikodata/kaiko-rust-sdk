@@ -2,6 +2,17 @@
 name = "kaikosdk"
 version = "0.1.0"
 edition = "2024"
+# release-sdk.yml sets the version from the sdk-<version> tag before publishing.
+description = "Rust client for the Kaiko gRPC market data API"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/kaikodata/kaiko-rust-sdk"
+homepage = "https://www.kaiko.com"
+documentation = "https://docs.rs/kaikosdk"
+keywords = ["kaiko", "grpc", "crypto", "market-data"]
+categories = ["api-bindings", "finance"]
+# logo.png is only for the GitHub README; keep it out of the crate.
+exclude = ["logo.png"]
 
 [lib]
 name = "kaikosdk"
