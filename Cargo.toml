@@ -11,7 +11,8 @@ homepage = "https://www.kaiko.com"
 documentation = "https://docs.rs/kaikosdk"
 keywords = ["kaiko", "grpc", "crypto", "market-data"]
 categories = ["api-bindings", "finance"]
-# logo.png is only for the GitHub README; keep it out of the crate.
+# logo.png is only for the GitHub mirror; the README links it by absolute URL so crates.io
+# shows it too (a relative link resolves to clients/rust/package/ in the mirror, a 404).
 exclude = ["logo.png"]
 
 [lib]

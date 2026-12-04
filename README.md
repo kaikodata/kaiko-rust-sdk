@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" alt="Kaiko" width="300">
+  <img src="https://raw.githubusercontent.com/kaikodata/kaiko-rust-sdk/HEAD/logo.png" alt="Kaiko" width="300">
 </p>
 
 # kaiko-rust-sdk
